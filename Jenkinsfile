@@ -21,5 +21,8 @@ springBootDockerCiPipeline(
     sourceRepo: 'Offbeat-IoT/config-server',
     stackMembershipVersion: 'main',
     runCanaryDeploy: false,
-    runProductionDeploy: true
+    runProductionDeploy: true,
+    // Config Server now runs on tools1 (aarch64) as well as the x86 build/production
+    // hosts, so the image must be published for both architectures.
+    platform: 'linux/amd64,linux/arm64'
 )

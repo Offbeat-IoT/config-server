@@ -6,7 +6,7 @@ set -eu
 : "${STACK_NAME_OVERRIDE:?an isolated Compose project name is required}"
 : "${CONFIG_SERVER_IMAGE_TAG:?the candidate image tag is required}"
 case "$STACK_NAME_OVERRIDE" in
-  config-server-ci-*) ;;
+  config-server-ci) ;;
   *) echo 'Refusing to inspect a non-test Compose project' >&2; exit 1 ;;
 esac
 

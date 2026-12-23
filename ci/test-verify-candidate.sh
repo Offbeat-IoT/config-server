@@ -32,7 +32,7 @@ MOCK
 chmod +x "$tmp/docker"
 PATH="$tmp:$PATH"
 export PATH
-STACK_NAME_OVERRIDE=config-server-ci-pr-9-3
+STACK_NAME_OVERRIDE=config-server-ci
 CONFIG_SERVER_IMAGE_TAG=candidate-sha
 export STACK_NAME_OVERRIDE CONFIG_SERVER_IMAGE_TAG
 

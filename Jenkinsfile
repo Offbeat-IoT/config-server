@@ -1,8 +1,7 @@
 def sharedPipelinesVersion = env.SHARED_JENKINS_PIPELINES_VERSION ?: 'main'
 def runIntegrationTests = env.BRANCH_NAME != 'main'
-def testStackRef = env.CHANGE_BRANCH ?: env.BRANCH_NAME
-def testProject = "config-server-ci-${env.JOB_BASE_NAME ?: 'job'}-${env.BUILD_NUMBER ?: '0'}"
-    .toLowerCase().replaceAll('[^a-z0-9_-]', '-')
+def testStackRef = env.GIT_COMMIT ?: env.CHANGE_BRANCH ?: env.BRANCH_NAME
+def testProject = 'config-server-ci'
 
 library "shared-jenkins-pipelines@${sharedPipelinesVersion}"
 

@@ -1,6 +1,5 @@
 def sharedPipelinesVersion = env.SHARED_JENKINS_PIPELINES_VERSION ?: 'main'
 def runIntegrationTests = env.BRANCH_NAME != 'main'
-def testStackRef = env.GIT_COMMIT ?: env.CHANGE_BRANCH ?: env.BRANCH_NAME
 def testProject = 'config-server-ci'
 
 library "shared-jenkins-pipelines@${sharedPipelinesVersion}"
@@ -10,7 +9,8 @@ def integrationTestParams = [
     string(name: 'APPLICATION_VERSIONS_REF', value: env.APPLICATION_VERSIONS_REF ?: 'main'),
     string(name: 'MAX_ALLOWED_TEST_FAILURES', value: '0'),
     string(name: 'DEPLOY_MODE', value: 'compose'),
-    string(name: 'STACK_REF_OVERRIDE', value: testStackRef),
+    // application-versions/stacks/config-server-ci/stack-ref.txt pins the exact
+    // topology commit; do not override it with a moving branch name.
     string(name: 'STACK_NAME_OVERRIDE', value: testProject),
 ]
 

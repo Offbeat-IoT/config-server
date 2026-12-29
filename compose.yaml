@@ -5,11 +5,18 @@ services:
       SPRING_PROFILES_ACTIVE: native
       SPRING_CLOUD_CONFIG_SERVER_NATIVE_SEARCH_LOCATIONS: file:/fixtures/
       SERVER_PORT: '8890'
-    volumes:
-      - ./ci/config-fixtures:/fixtures:ro
+    configs:
+      - source: candidate-fixture
+        target: /fixtures/soren-app.properties
     healthcheck:
       test: ['CMD-SHELL', 'wget -q -O /dev/null http://127.0.0.1:8890/soren-app/default/main']
       interval: 5s
       timeout: 3s
       retries: 30
       start_period: 30s
+
+configs:
+  candidate-fixture:
+    content: |
+      ci.candidate-probe=config-server-isolated-test
+
